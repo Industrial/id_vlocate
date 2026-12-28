@@ -1,10 +1,17 @@
 [package]
-name = "vlocate"
-version = "0.1.1"
+name = "id_vlocate"
+version = "0.1.0"
 edition = "2024"
 authors = ["Industrial <tom.wieland@gmail.com>"]
 description = "Where a command comes from: the fleet's own systems (from the store database), nixpkgs (nix-locate's prebuilt database), and a command-not-found hint for nushell, fish and zsh (GH-245)"
 license = "MIT"
+repository = "https://github.com/Industrial/id_vlocate"
+homepage = "https://github.com/Industrial/id_vlocate"
+readme = "README.md"
+categories = ["command-line-utilities"]
+# The crate is the Rust and Voltaic sources; the Nix and devenv files are for
+# the repository, not for crates.io.
+include = ["src/**", "tests/**", "build.rs", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "CHANGELOG.md"]
 build = "build.rs"
 
 # Standalone crate: its own Cargo.lock for buildRustPackage, and no shared
@@ -17,7 +24,7 @@ id_effect = "=0.13.0"
 id_effect_cli = "=0.13.0"
 # The closures of this host's and the fleet's systems, from the store database.
 # default.nix roots its source at rust/tools so the path resolves.
-nix-store-core = { path = "../nix-store-core" }
+nix-store-core = { package = "id_vstore", version = "=0.1.0" }
 # The connection type nix-store-core's db opens; the same version.
 rusqlite = { version = "0.37", features = ["bundled"] }
 # `--json`.

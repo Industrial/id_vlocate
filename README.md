@@ -1,4 +1,6 @@
-# vlocate
+# id_vlocate
+
+Crate `id_vlocate`, binary `vlocate` (formerly `rust/tools/vlocate` in Industrial/nixos-dotfiles).
 
 Where a command comes from (GH-245). It **complements** nix-index, which answers from the
 community's prebuilt nixpkgs-wide database and stays as it is. vlocate adds two things:
