@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2027-01-01
+
+### Fixes and other changes
+
+- chore(deps): Voltaic =3.1.0 (#1) (7b77c57)
+
 ## 0.1.0 - 2026-12-28
 
 First release, extracted from `rust/tools/vlocate` in Industrial/nixos-dotfiles
