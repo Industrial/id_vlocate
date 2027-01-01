@@ -268,3 +268,25 @@ test "each mode's output and exit code"
   assert_eq! \-> (plain.as_str (), pcode) \-> ("hello: command not found\n", 127)
   (js, _, _) = answer_of Mode::Bin true $ &f
   assert! \-> js.contains "\"fleet\":[" && js.ends_with "\n"
+
+test "run: a name no shell could mean is not looked up; a bare host finds nothing"
+  bad = Options {
+    name = "a/b".to_string (),
+    ...(crate::cli::defaults ())
+  }
+  assert_eq! \-> run (bad.clone ()) \-> std::process::ExitCode::from 1
+  shell = Options {
+    mode = Mode::NotFound,
+    ...bad.clone ()
+  }
+  assert_eq! \-> run shell \-> std::process::ExitCode::from 127
+  -- The live world on a host with no systems, no fleet roots and no nix-locate.
+  bare = Options {
+    name = "hello".to_string (),
+    current = "/nonexistent/current-system".to_string (),
+    roots = "/nonexistent/vci/roots".to_string (),
+    db = "/nonexistent/db.sqlite".to_string (),
+    nix_locate = None,
+    ...(crate::cli::defaults ())
+  }
+  assert_eq! \-> run bare \-> std::process::ExitCode::from 1

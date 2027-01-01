@@ -236,3 +236,12 @@ test "a scripted nix-locate: a real hit, no hit, and an argument error"
   assert_eq! \-> located (&Some bad) "hello" \-> Err $ "nix-locate exited 2: error: unexpected argument '--top-level' found".to_string ()
   assert! \-> !((locate_args "hello").contains (&"--top-level".to_string ()))
   (fs::remove_dir_all $ &dir).ok ()
+
+test "the live host: a store database that cannot be opened is an error, not an empty closure"
+  live = Live {
+    current = "/nonexistent/current-system".to_string (),
+    roots = "/nonexistent/vci/roots".to_string (),
+    db = "/nonexistent/db.sqlite".to_string (),
+    nix_locate = None,
+  }
+  assert! \-> (id_effect::testing::run_test $ live.closure $ "/nix/store/x".to_string ()).into_result ().is_err ()
