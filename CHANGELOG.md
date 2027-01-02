@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 - 2027-01-02
+
+### Fixes and other changes
+
+- chore(deps): bump 3 dependencies to their latest releases (#7) (4a96745)
+
 ## 0.1.2 - 2027-01-02
 
 ### Fixes and other changes
