@@ -19,7 +19,7 @@ import std::path::Path
 import std::process::{Command, Stdio}
 import std::sync::{Arc, Mutex}
 
-import id_effect::{Effect, HNil, Never, fail, succeed, suspend}
+import id_effect::{Effect, HNil, Never, fail, from_result, succeed, suspend}
 import nix_store_core::db
 
 import crate::find::attrs_of
@@ -109,7 +109,7 @@ systems (it Live) =
 closure : &Self -> String -> Effect (Vec String) String HNil
 closure (it Live) root =
   path = it.db.clone ()
-  suspend $ move \-> done_or $ closure_in (&path) $ &root
+  suspend $ move \-> from_result $ closure_in (&path) $ &root
 
 present : &Self -> Vec String -> String -> Effect (Vec String) Never HNil
 present (it Live) paths name = suspend $ move \-> succeed $ with_bin (&paths) $ &name
@@ -117,12 +117,7 @@ present (it Live) paths name = suspend $ move \-> succeed $ with_bin (&paths) $ 
 nixpkgs : &Self -> String -> Effect (Vec String) String HNil
 nixpkgs (it Live) name =
   program = it.nix_locate.clone ()
-  suspend $ move \-> done_or $ located (&program) $ &name
-
-done_or : Result (Vec String) String -> Effect (Vec String) String HNil
-done_or r =
-  | r is Ok v  = succeed v
-  | r is Err e = fail e
+  suspend $ move \-> from_result $ located (&program) $ &name
 
 -- A scripted host, for tests: `systems` and their `closures` (a system whose
 -- root is in `broken` fails to read), the paths that ship the command, and
