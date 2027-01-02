@@ -24,7 +24,7 @@ id_effect = "=0.15.0"
 id_effect_cli = "=0.15.0"
 # The closures of this host's and the fleet's systems, from the store database.
 # default.nix roots its source at rust/tools so the path resolves.
-nix-store-core = { package = "id_vstore", version = "=0.3.2" }
+nix-store-core = { package = "id_vstore", version = "=0.3.3" }
 # The connection type nix-store-core's db opens; the same version.
 rusqlite = { version = "0.41", features = ["bundled"] }
 # `--json`.
@@ -33,8 +33,8 @@ serde_json = "1"
 # Voltaic as a library: build.rs compiles src/*.vlt into OUT_DIR. Pinned
 # exactly (never 0.2.0: it miscompiles).
 [build-dependencies]
-voltaic-driver = "=3.2.0"
-voltaic-diag = "=3.2.0"
+voltaic-driver = "=3.3.0"
+voltaic-diag = "=3.3.0"
 
 [lib]
 name = "vlocate"
